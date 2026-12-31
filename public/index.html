@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSpot — Computer Shop & Co-Working Space</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-slate-950">
+  <!-- Ambient Background Glow -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 left-1/4 w-[32rem] h-[32rem] bg-cyan-500/15 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] bg-violet-500/15 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="relative z-20 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-xl sticky top-0">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-violet-500 flex items-center justify-center font-bold text-slate-950 shadow-lg shadow-cyan-500/20">
+          CS
+        </div>
+        <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">
+          CyberSpot
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-slate-400">
+        <a href="#stations" class="hover:text-cyan-400 transition">Stations & Rates</a>
+        <a href="#features" class="hover:text-cyan-400 transition">Features</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="login.html"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 hover:opacity-90 transition shadow-lg shadow-cyan-500/20">
+          Sign In
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="relative z-10">
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-20 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-cyan-400 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Open 24/7 • Instant Station Reservation
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight max-w-3xl mx-auto">
+        High-Performance Gaming &
+        <span class="bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">
+          Co-Working Space
+        </span>
+      </h1>
+
+      <p class="text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mt-6">
+        Reserve RTX gaming rigs, PS5 lounges, or fiber-connected co-working desks in seconds. Top up hours securely with Stripe and jump right in.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mt-10">
+        <a href="login.html"
+          class="px-7 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 hover:opacity-90 transition shadow-xl shadow-cyan-500/20">
+          Reserve a Station →
+        </a>
+        <a href="#stations"
+          class="px-7 py-3.5 rounded-xl font-semibold text-sm bg-slate-900 border border-slate-800 text-slate-200 hover:border-slate-600 transition">
+          View Rates
+        </a>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-16 pt-10 border-t border-slate-800/80">
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-cyan-400">₱25<span class="text-sm font-normal text-slate-400">/hr</span></p>
+          <p class="text-xs text-slate-500 mt-1">Member Top-Up Rate</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-violet-400">1 Gbps</p>
+          <p class="text-xs text-slate-500 mt-1">Fiber Low-Ping Net</p>
+        </div>
+        <div>
+          <p class="text-2xl sm:text-3xl font-bold text-emerald-400">24/7</p>
+          <p class="text-xs text-slate-500 mt-1">Always Available</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stations & Rates -->
+    <section id="stations" class="max-w-6xl mx-auto px-6 py-16">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold">Stations & Rates</h2>
+        <p class="text-slate-400 text-sm mt-2">Choose the setup that fits your session.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- PC -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-cyan-500/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-400">PC-01</span>
+            <span class="text-xs text-emerald-400 font-medium">Available</span>
+          </div>
+          <h3 class="text-xl font-bold">Gaming PC</h3>
+          <p class="text-sm text-slate-400 mt-2">Ryzen 7 5800X, RTX 4060, 32GB RAM, 165Hz Monitor</p>
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-2xl font-bold text-cyan-400">₱35<span class="text-xs font-normal text-slate-400">/hr</span></span>
+            <a href="login.html" class="text-xs font-semibold text-slate-200 hover:text-cyan-400 transition">Book →</a>
+          </div>
+        </div>
+
+        <!-- PS5 -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-violet-500/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-violet-500/15 text-violet-400">PS5-01</span>
+            <span class="text-xs text-emerald-400 font-medium">Available</span>
+          </div>
+          <h3 class="text-xl font-bold">PS5 Lounge</h3>
+          <p class="text-sm text-slate-400 mt-2">PlayStation 5 Disc Ed., 4K 120Hz OLED, 2 DualSense</p>
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-2xl font-bold text-violet-400">₱80<span class="text-xs font-normal text-slate-400">/hr</span></span>
+            <a href="login.html" class="text-xs font-semibold text-slate-200 hover:text-violet-400 transition">Book →</a>
+          </div>
+        </div>
+
+        <!-- Co-Working -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 hover:border-emerald-500/40 transition">
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-400">DESK-01</span>
+            <span class="text-xs text-emerald-400 font-medium">Available</span>
+          </div>
+          <h3 class="text-xl font-bold">Co-Working Desk</h3>
+          <p class="text-sm text-slate-400 mt-2">Ergonomic Chair, Dual 24" Monitors, Fiber Wi-Fi</p>
+          <div class="mt-6 pt-4 border-t border-slate-800 flex items-center justify-between">
+            <span class="text-2xl font-bold text-emerald-400">₱50<span class="text-xs font-normal text-slate-400">/hr</span></span>
+            <a href="login.html" class="text-xs font-semibold text-slate-200 hover:text-emerald-400 transition">Book →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="max-w-6xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <h4 class="font-semibold text-slate-100">Instant Balance Top-Up</h4>
+          <p class="text-sm text-slate-400 mt-2">Load gaming hours anytime via Stripe checkout with automatic balance tracking.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <h4 class="font-semibold text-slate-100">Pre-Installed Game Library</h4>
+          <p class="text-sm text-slate-400 mt-2">Browse the local catalog of installed games powered by the RAWG API before you arrive.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80">
+          <h4 class="font-semibold text-slate-100">Role-Based Dashboard</h4>
+          <p class="text-sm text-slate-400 mt-2">Dedicated Member portal for reservations and history, plus a full Admin CRUD panel.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 mt-12">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <p>© 2026 CyberSpot — Computer Shop & Co-Working Reservation System</p>
+      <div class="flex gap-6">
+        <a href="login.html" class="hover:text-cyan-400 transition">Login</a>
+        <a href="dashboard.html" class="hover:text-cyan-400 transition">Dashboard</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

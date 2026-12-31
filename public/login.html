@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberSpot — Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 relative overflow-hidden"
+  >
+    <!-- Ambient Background Glow -->
+    <div
+      class="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"
+    ></div>
+    <div
+      class="absolute -bottom-32 -right-32 w-96 h-96 bg-violet-500/20 rounded-full blur-3xl pointer-events-none"
+    ></div>
+
+    <div class="w-full max-w-md relative z-10">
+      <!-- Brand -->
+      <div class="text-center mb-8">
+        <div
+          class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400 to-violet-500 shadow-lg shadow-cyan-500/25 mb-4"
+        >
+          <svg
+            class="w-8 h-8 text-slate-950"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+        </div>
+        <h1
+          class="text-3xl font-bold tracking-tight bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent"
+        >
+          CyberSpot
+        </h1>
+        <p class="text-slate-400 text-sm mt-1">
+          Computer Shop & Co-Working Reservation System
+        </p>
+      </div>
+
+      <!-- Login Card -->
+      <div
+        class="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-2xl p-6 shadow-2xl"
+      >
+        <!-- Role Toggle -->
+        <div
+          class="grid grid-cols-2 gap-1 p-1 bg-slate-950 rounded-xl border border-slate-800 mb-6"
+        >
+          <button
+            id="tab-member"
+            type="button"
+            onclick="setRole('member')"
+            class="py-2 text-sm font-medium rounded-lg transition-all bg-cyan-500 text-slate-950 shadow"
+          >
+            Member
+          </button>
+          <button
+            id="tab-admin"
+            type="button"
+            onclick="setRole('admin')"
+            class="py-2 text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200"
+          >
+            Admin
+          </button>
+        </div>
+
+        <!-- Error Alert -->
+        <div
+          id="error-box"
+          class="hidden mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"
+        ></div>
+
+        <!-- Form -->
+        <form id="login-form" class="space-y-4">
+          <div>
+            <label
+              class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5"
+              id="username-label"
+            >
+              Username
+            </label>
+            <input
+              id="username"
+              type="text"
+              required
+              placeholder="juan_gamer"
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
+            />
+          </div>
+
+          <div>
+            <label
+              class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-1.5"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              required
+              placeholder="••••••••"
+              class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 placeholder-slate-600 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="w-full py-2.5 mt-2 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-400 to-violet-500 text-slate-950 hover:opacity-90 active:scale-[0.99] transition shadow-lg shadow-cyan-500/20"
+          >
+            Sign in as Member
+          </button>
+        </form>
+
+        <!-- Demo Hint -->
+        <div
+          class="mt-5 pt-4 border-t border-slate-800/80 text-center text-xs text-slate-500"
+        >
+          <span id="demo-hint"
+            >Welcome to the game.</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const API_BASE = "http://localhost:8000/api";
+      let currentRole = "member";
+
+      function setRole(role) {
+        currentRole = role;
+        const tabMember = document.getElementById("tab-member");
+        const tabAdmin = document.getElementById("tab-admin");
+        const submitBtn = document.getElementById("submit-btn");
+        const usernameInput = document.getElementById("username");
+        const demoHint = document.getElementById("demo-hint");
+        document.getElementById("error-box").classList.add("hidden");
+
+        if (role === "member") {
+          tabMember.className =
+            "py-2 text-sm font-medium rounded-lg transition-all bg-cyan-500 text-slate-950 shadow";
+          tabAdmin.className =
+            "py-2 text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200";
+          submitBtn.textContent = "Sign in as Member";
+          usernameInput.placeholder = "juan_gamer";
+          demoHint.innerHTML =
+            '';
+        } else {
+          tabAdmin.className =
+            "py-2 text-sm font-medium rounded-lg transition-all bg-violet-500 text-white shadow";
+          tabMember.className =
+            "py-2 text-sm font-medium rounded-lg transition-all text-slate-400 hover:text-slate-200";
+          submitBtn.textContent = "Sign in as Admin";
+          usernameInput.placeholder = "admin";
+          demoHint.innerHTML =
+            '';
+        }
+      }
+
+      document
+        .getElementById("login-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const username = document.getElementById("username").value.trim();
+          const password = document.getElementById("password").value;
+          const errorBox = document.getElementById("error-box");
+          const submitBtn = document.getElementById("submit-btn");
+          errorBox.classList.add("hidden");
+
+          if (currentRole === "admin") {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Signing in...";
+            try {
+              const res = await fetch(`${API_BASE}/members/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password, role: "admin" }),
+              });
+
+              const data = await res.json();
+              if (!res.ok) {
+                errorBox.textContent =
+                  data.error || "Invalid admin credentials.";
+                errorBox.classList.remove("hidden");
+                return;
+              }
+
+              localStorage.setItem("cyberspot_role", "admin");
+              localStorage.setItem("cyberspot_user", JSON.stringify(data.user));
+              window.location.href = "dashboard.html";
+              return;
+            } catch (err) {
+              errorBox.textContent = "Unable to reach server.";
+              errorBox.classList.remove("hidden");
+              return;
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Sign In";
+            }
+          }
+
+          // Member Login against MySQL via Express
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Signing in...";
+          try {
+            const res = await fetch(`${API_BASE}/members`);
+            if (!res.ok) throw new Error("Unable to reach server.");
+            const members = await res.json();
+
+            const found = members.find(
+              (m) => m.username.toLowerCase() === username.toLowerCase(),
+            );
+
+            if (!found) {
+              errorBox.textContent = `Member "${username}" not found in database.`;
+              errorBox.classList.remove("hidden");
+              return;
+            }
+
+            if (found.password !== password) {
+              errorBox.textContent = "Incorrect password for this member.";
+              errorBox.classList.remove("hidden");
+              return;
+            }
+
+            localStorage.setItem("cyberspot_role", "member");
+            localStorage.setItem("cyberspot_user", JSON.stringify(found));
+            window.location.href = "dashboard.html";
+          } catch (err) {
+            errorBox.textContent =
+              "Connection failed. Make sure your Node server is running on port 8000.";
+            errorBox.classList.remove("hidden");
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Sign in as Member";
+          }
+        });
+    </script>
+  </body>
+</html>
